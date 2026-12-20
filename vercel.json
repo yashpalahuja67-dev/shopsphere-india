@@ -7,8 +7,9 @@
     },
     "backend": {
       "root": "backend",
-      "framework": "express",
+      "runtime": "nodejs22.x",
       "entrypoint": "dist/index.js",
+      "installCommand": "npm install",
       "buildCommand": "npm run build"
     }
   },
