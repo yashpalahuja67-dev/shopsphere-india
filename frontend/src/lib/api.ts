@@ -1,4 +1,17 @@
-export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000').replace(/\/+$/, '');
+function resolveApiBaseUrl(): string {
+  const configured = (process.env.NEXT_PUBLIC_API_URL ?? '').trim().replace(/\/+$/, '');
+  if (typeof window !== 'undefined') {
+    const isLocalBrowser =
+      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    // In production on Vercel Services, always use same-origin (/api/...) unless explicitly pointing elsewhere
+    if (!isLocalBrowser && (!configured || configured.includes('localhost'))) {
+      return '';
+    }
+  }
+  return configured || 'http://localhost:4000';
+}
+
+export const API_BASE_URL = resolveApiBaseUrl();
 
 export const TOKEN_STORAGE_KEY = 'shopsphere_token';
 

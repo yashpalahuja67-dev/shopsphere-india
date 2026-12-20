@@ -12,7 +12,7 @@ import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { env } from '../config/env';
 
 const s3Config: ConstructorParameters<typeof S3Client>[0] = {
-  region: env.S3_REGION,
+  region: env.S3_REGION || 'us-east-1',
   forcePathStyle: env.S3_FORCE_PATH_STYLE,
 };
 
@@ -28,6 +28,10 @@ if (env.AWS_ACCESS_KEY_ID && env.AWS_SECRET_ACCESS_KEY) {
 }
 
 export const s3Client = new S3Client(s3Config);
+
+export function isS3Configured(): boolean {
+  return Boolean(env.AWS_ACCESS_KEY_ID && env.AWS_SECRET_ACCESS_KEY && env.S3_BUCKET);
+}
 
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
@@ -145,6 +149,9 @@ export async function ensureS3Bucket(): Promise<boolean> {
 }
 
 export async function checkS3Health(): Promise<{ ok: boolean; bucket: string; endpoint?: string; error?: string }> {
+  if (!isS3Configured()) {
+    return { ok: false, bucket: env.S3_BUCKET, endpoint: env.S3_ENDPOINT || 'aws-s3', error: 'not configured' };
+  }
   try {
     await s3Client.send(new HeadBucketCommand({ Bucket: env.S3_BUCKET }));
     return { ok: true, bucket: env.S3_BUCKET, endpoint: env.S3_ENDPOINT || 'aws-s3' };

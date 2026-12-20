@@ -2,15 +2,13 @@ import { Pool, PoolClient, QueryResult, QueryResultRow } from 'pg';
 import { env } from '../config/env';
 
 const needsSsl =
-  env.DATABASE_URL.includes('sslmode=require') ||
-  env.DATABASE_URL.includes('neon.tech') ||
-  env.DATABASE_URL.includes('supabase.co') ||
-  env.DATABASE_URL.includes('render.com');
+  !env.DATABASE_URL.includes('localhost') &&
+  !env.DATABASE_URL.includes('127.0.0.1');
 
 export const pool = new Pool({
-  connectionString: env.DATABASE_URL,
+  connectionString: env.DATABASE_URL.replace(/[?&]channel_binding=require/, ''),
   ssl: needsSsl ? { rejectUnauthorized: false } : undefined,
-  max: 20,
+  max: 10,
   idleTimeoutMillis: 30_000,
   connectionTimeoutMillis: 10_000,
 });
