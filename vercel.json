@@ -4,22 +4,9 @@
     "frontend": {
       "root": "frontend",
       "framework": "nextjs"
-    },
-    "backend": {
-      "root": "backend",
-      "runtime": "nodejs22.x",
-      "entrypoint": "dist/index.js",
-      "installCommand": "npm install",
-      "buildCommand": "npm run build"
     }
   },
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": {
-        "service": "backend"
-      }
-    },
     {
       "source": "/(.*)",
       "destination": {

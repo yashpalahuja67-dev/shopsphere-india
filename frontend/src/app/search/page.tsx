@@ -12,15 +12,15 @@ function SearchContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const q = searchParams.get('q') ?? '';
-  const category = searchParams.get('category') ?? '';
-  const brand = searchParams.get('brand') ?? '';
-  const minPrice = searchParams.get('minPrice') ?? '';
-  const maxPrice = searchParams.get('maxPrice') ?? '';
-  const minRating = searchParams.get('minRating') ?? '';
-  const prime = searchParams.get('prime') === 'true';
-  const sort = searchParams.get('sort') ?? 'relevance';
-  const page = Number(searchParams.get('page') ?? '1') || 1;
+  const q = searchParams?.get('q') ?? '';
+  const category = searchParams?.get('category') ?? '';
+  const brand = searchParams?.get('brand') ?? '';
+  const minPrice = searchParams?.get('minPrice') ?? '';
+  const maxPrice = searchParams?.get('maxPrice') ?? '';
+  const minRating = searchParams?.get('minRating') ?? '';
+  const prime = searchParams?.get('prime') === 'true';
+  const sort = searchParams?.get('sort') ?? 'relevance';
+  const page = Number(searchParams?.get('page') ?? '1') || 1;
 
   const [data, setData] = useState<SearchResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -34,7 +34,7 @@ function SearchContent() {
 
   useEffect(() => {
     setLoading(true);
-    const qs = searchParams.toString();
+    const qs = searchParams?.toString() ?? '';
     apiFetch<SearchResponse>(`/api/products/search${qs ? `?${qs}` : ''}`)
       .then((res) => setData(res))
       .catch(() => setData(null))
@@ -43,7 +43,7 @@ function SearchContent() {
 
   const updateFilters = useCallback(
     (updates: Record<string, string | null>) => {
-      const params = new URLSearchParams(searchParams.toString());
+      const params = new URLSearchParams(searchParams?.toString() ?? '');
       for (const [k, v] of Object.entries(updates)) {
         if (v === null || v === '') params.delete(k);
         else params.set(k, v);

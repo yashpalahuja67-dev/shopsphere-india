@@ -9,7 +9,7 @@ import { useToast } from '@/components/Providers';
 function RegisterForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get('next') ?? '/';
+  const next = searchParams?.get('next') ?? '/';
   const { register } = useAuth();
   const { showToast } = useToast();
 
