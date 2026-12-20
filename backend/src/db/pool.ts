@@ -1,11 +1,18 @@
 import { Pool, PoolClient, QueryResult, QueryResultRow } from 'pg';
 import { env } from '../config/env';
 
+const needsSsl =
+  env.DATABASE_URL.includes('sslmode=require') ||
+  env.DATABASE_URL.includes('neon.tech') ||
+  env.DATABASE_URL.includes('supabase.co') ||
+  env.DATABASE_URL.includes('render.com');
+
 export const pool = new Pool({
   connectionString: env.DATABASE_URL,
+  ssl: needsSsl ? { rejectUnauthorized: false } : undefined,
   max: 20,
   idleTimeoutMillis: 30_000,
-  connectionTimeoutMillis: 5_000,
+  connectionTimeoutMillis: 10_000,
 });
 
 pool.on('error', (err) => {

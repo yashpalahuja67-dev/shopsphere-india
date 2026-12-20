@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: shopsphere-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: REDIS_ENABLED
+        value: "false"
+      - key: REDIS_URL
+        sync: false
+      - key: OPENSEARCH_ENABLED
+        value: "false"
+      - key: S3_BUCKET
+        value: shopsphere-media
+      - key: S3_REGION
+        value: ap-south-1
+      - key: S3_ENDPOINT
+        value: ""
+      - key: S3_FORCE_PATH_STYLE
+        value: "false"
