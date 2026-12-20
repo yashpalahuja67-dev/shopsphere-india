@@ -232,7 +232,7 @@ export default function HomePage() {
       <div className="px-3 sm:px-5 -mt-16 sm:-mt-28 lg:-mt-32 relative z-20 space-y-5">
         {error && (
           <div className="bg-amber-50 border border-amber-300 text-amber-900 rounded-md p-4 text-sm shadow-sm">
-            <strong>Storefront offline:</strong> {error}. Make sure the backend server is running on port 4000.
+            <strong>Unable to load catalog:</strong> {error}. Please refresh in a moment.
           </div>
         )}
 

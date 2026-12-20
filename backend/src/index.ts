@@ -78,3 +78,5 @@ if (!process.env.VERCEL) {
 }
 
 export default app;
+// Ensure CommonJS loaders (e.g. Vercel serverless wrapper) receive the Express app directly
+module.exports = Object.assign(app, { default: app });
